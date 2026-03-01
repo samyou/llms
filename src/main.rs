@@ -1,12 +1,12 @@
 use anyhow::{Context, Result, anyhow};
-use clap::{Parser, Subcommand, ValueEnum};
+use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use futures_util::StreamExt;
 use reqwest::header::{AUTHORIZATION, CONTENT_TYPE, HeaderMap, HeaderValue};
 use reqwest_eventsource::{Event, EventSource};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::fs;
-use std::io::{self, Read, Write};
+use std::io::{self, IsTerminal, Read, Write};
 use std::path::PathBuf;
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
@@ -85,6 +85,13 @@ async fn main() -> Result<()> {
 
     if let Some(Command::Config { command }) = args.command {
         return handle_config(command);
+    }
+
+    if args.prompt.is_none() && io::stdin().is_terminal() {
+        let mut cmd = Args::command();
+        cmd.print_help()?;
+        println!("\n\nNo prompt provided. Use --prompt or pipe via stdin.");
+        return Ok(());
     }
 
     let prompt = match args.prompt {
