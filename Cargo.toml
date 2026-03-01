@@ -2,6 +2,13 @@
 name = "llms"
 version = "0.1.0"
 edition = "2024"
+description = "Tiny CLI for streaming responses from OpenAI, Gemini, and Claude"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/samyou/llms"
+homepage = "https://github.com/samyou/llms"
+keywords = ["cli", "llm", "openai", "gemini", "anthropic"]
+categories = ["command-line-utilities"]
 
 [dependencies]
 anyhow = "1.0.102"
