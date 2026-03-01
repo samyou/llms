@@ -1,0 +1,14 @@
+[package]
+name = "llms"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+clap = { version = "4.5.60", features = ["derive"] }
+futures-util = "0.3.32"
+reqwest = { version = "0.12.28", features = ["json"] }
+reqwest-eventsource = "0.6.0"
+serde = "1.0.228"
+serde_json = "1.0.149"
+tokio = { version = "1.49.0", features = ["macros", "rt-multi-thread"] }
